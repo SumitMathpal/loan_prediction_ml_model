@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loan Approval Predictor</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen bg-gray-100 flex items-center justify-center">
+    <div
+      class="max-w-4xl w-full bg-white shadow-2xl rounded-2xl overflow-hidden"
+    >
+      <div class="md:flex">
+        <div class="md:w-1/3 bg-indigo-600 text-white p-8 flex flex-col justify-between">
+          <div>
+            <h1 class="text-2xl font-bold mb-4">Loan Approval Predictor</h1>
+            <p class="text-indigo-100 text-sm">
+              Enter applicant details on the right and instantly see whether the
+              loan is likely to be approved.
+            </p>
+          </div>
+          <div class="mt-8 text-xs text-indigo-100">
+            Powered by a trained machine-learning model.
+          </div>
+        </div>
+        <div class="md:w-2/3 p-8">
+          <h2 class="text-xl font-semibold mb-4">Applicant details</h2>
+          <form id="loan-form" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Number of dependents</label
+                >
+                <input
+                  type="number"
+                  id="no_of_dependents"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  min="0"
+                  value="2"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Education</label
+                >
+                <select
+                  id="education"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                >
+                  <option value="Graduate">Graduate</option>
+                  <option value="Not Graduate">Not Graduate</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Self employed</label
+                >
+                <select
+                  id="self_employed"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                >
+                  <option value="No">No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Annual income (₹)</label
+                >
+                <input
+                  type="number"
+                  id="income_annum"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  min="0"
+                  value="5000000"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Loan amount (₹)</label
+                >
+                <input
+                  type="number"
+                  id="loan_amount"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  min="0"
+                  value="15000000"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Loan term (years)</label
+                >
+                <input
+                  type="number"
+                  id="loan_term"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  min="1"
+                  value="10"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >CIBIL score</label
+                >
+                <input
+                  type="number"
+                  id="cibil_score"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  min="300"
+                  max="900"
+                  value="750"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Residential assets value (₹)</label
+                >
+                <input
+                  type="number"
+                  id="residential_assets_value"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  min="0"
+                  value="2000000"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Commercial assets value (₹)</label
+                >
+                <input
+                  type="number"
+                  id="commercial_assets_value"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  min="0"
+                  value="1000000"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Luxury assets value (₹)</label
+                >
+                <input
+                  type="number"
+                  id="luxury_assets_value"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  min="0"
+                  value="5000000"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700"
+                  >Bank asset value (₹)</label
+                >
+                <input
+                  type="number"
+                  id="bank_asset_value"
+                  class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500"
+                  min="0"
+                  value="3000000"
+                  required
+                />
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-4">
+              <p
+                id="status-text"
+                class="text-sm text-gray-500"
+              >
+                Fill in the details and click Predict.
+              </p>
+              <button
+                type="submit"
+                id="submit-btn"
+                class="inline-flex items-center px-6 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+              >
+                Predict
+              </button>
+            </div>
+          </form>
+          <div id="result-box" class="mt-6 hidden">
+            <div
+              id="result-pill"
+              class="inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold"
+            >
+              <span id="result-label"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("loan-form");
+      const resultBox = document.getElementById("result-box");
+      const resultPill = document.getElementById("result-pill");
+      const resultLabel = document.getElementById("result-label");
+      const statusText = document.getElementById("status-text");
+      const submitBtn = document.getElementById("submit-btn");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        statusText.textContent = "Predicting...";
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-60", "cursor-not-allowed");
+
+        const payload = {
+          no_of_dependents: Number(
+            document.getElementById("no_of_dependents").value
+          ),
+          education: document.getElementById("education").value,
+          self_employed: document.getElementById("self_employed").value,
+          income_annum: Number(document.getElementById("income_annum").value),
+          loan_amount: Number(document.getElementById("loan_amount").value),
+          loan_term: Number(document.getElementById("loan_term").value),
+          cibil_score: Number(document.getElementById("cibil_score").value),
+          residential_assets_value: Number(
+            document.getElementById("residential_assets_value").value
+          ),
+          commercial_assets_value: Number(
+            document.getElementById("commercial_assets_value").value
+          ),
+          luxury_assets_value: Number(
+            document.getElementById("luxury_assets_value").value
+          ),
+          bank_asset_value: Number(
+            document.getElementById("bank_asset_value").value
+          ),
+        };
+
+        try {
+          const response = await fetch("/predict", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            throw new Error("Request failed");
+          }
+
+          const data = await response.json();
+          const status = data["Loan Status"];
+
+          resultBox.classList.remove("hidden");
+          if (status === "Approved") {
+            resultPill.className =
+              "inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-green-100 text-green-800";
+          } else {
+            resultPill.className =
+              "inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-red-100 text-red-800";
+          }
+          resultLabel.textContent = `Loan ${status}`;
+          statusText.textContent = "Prediction complete.";
+        } catch (err) {
+          resultBox.classList.remove("hidden");
+          resultPill.className =
+            "inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold bg-yellow-100 text-yellow-800";
+          resultLabel.textContent = "Something went wrong. Please try again.";
+          statusText.textContent = "Error while calling the API.";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
+        }
+      });
+    </script>
+  </body>
+</html>
+
